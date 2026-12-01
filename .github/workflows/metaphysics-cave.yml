@@ -1,0 +1,33 @@
+name: Metaphysics cave render
+on:
+  push:
+    branches: [film/metaphysics-2d]
+    paths: ['metaphysics/cave/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  opening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Kianzzz/xilo-opus-video
+          ref: f2cd828e2692e7186186408ee01a936707c2c38d
+          path: xilo
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: |
+          python xilo/skills/xilo-opus-video/scripts/render.py metaphysics/cave/index.html cave.mp4 --size 1920x1080 --fps 30 --duration 14
+          ffmpeg -v error -xerror -i cave.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metaphysics-cave-14s
+          path: cave.mp4
+          if-no-files-found: error
+

@@ -1,0 +1,19 @@
+<meta charset="utf-8"><style>*{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas width="1920" height="1080"></canvas><script>
+const c=document.querySelector('canvas').getContext('2d');
+function shape(d,color){c.fillStyle=color;c.fill(new Path2D(d))}
+function deer(x,y,k,angle,col){c.save();c.translate(x,y);c.rotate(angle);c.scale(k,k);
+shape('M-85 -9 Q-58 -29 -6 -18 L19 -64 L21 -86 L33 -78 L45 -86 L41 -73 L62 -68 L57 -57 L36 -54 L19 -6 L13 13 L25 63 L16 64 L-1 23 L-37 22 L-64 60 L-73 59 L-56 16 L-74 10 L-87 30 L-99 57 L-106 56 L-96 17 L-88 -2 L-105 -17 Z',col);
+c.strokeStyle=col;c.lineCap='round';c.lineWidth=4;c.stroke(new Path2D('M30 -77 Q16 -93 15 -107 M21 -89 L7 -95 M30 -78 Q35 -96 33 -110 M34 -96 L45 -103'));c.restore()}
+function ease(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+window.render=function(t){c.save();c.scale(1.5,1.5);c.fillStyle='#576d82';c.fillRect(0,0,1280,720);
+let turn=-.14*Math.sin(Math.PI*ease((t-1)/1.6))-.14*Math.sin(Math.PI*ease((t-3.2)/1.6));
+let reveal=ease((t-7.6)/2);let close=1-reveal;c.translate(-70*close,-45*close);c.scale(1+.26*close,1+.26*close);
+shape('M0 0 H1280 V720 H0Z','#efc36f');shape('M0 0 H555 L985 720 H0Z','#5b7286');shape('M0 0 H1280 V49 L980 119 L810 71 L608 101 L395 50 L227 92 L0 150Z','#233447');
+deer(405,365,1.57,turn,'#33495e');shape('M0 572 Q230 521 465 579 T900 583 L1280 483 V720 H0Z','#2e414c');
+c.save();c.translate(886,464);c.rotate(turn);shape('M-3 -2 H3 V-147 H-3Z','#6a492b');deer(0,-141,.48,0,'#93662f');c.restore();
+shape('M920 455 Q901 423 921 407 Q940 394 954 415 L950 442 Q979 467 980 514 L1012 551 L935 567 L907 523 L876 549 L854 543 L897 491Z','#584738');shape('M934 451 L913 480 L878 470 L879 457 L904 461 L917 442Z','#584738');
+let flick=Math.sin(t*6)*4;c.save();c.translate(1110,530);c.scale(1,1+flick/50);shape('M-28 2 Q-41 -17 -20 -37 Q-17 -20 -9 -23 Q-15 -40 8 -68 Q3 -40 18 -32 Q32 -19 22 0Z','#cb643c');shape('M-9 0 Q-17 -14 1 -30 Q0 -17 10 -12 L9 0Z','#f8d485');c.restore();
+for(let x of [90,205]){c.save();c.translate(x,574);shape('M-61 127 Q-65 55 -35 20 Q-51 -15 -31 -35 Q-8 -53 9 -31 L15 -16 L25 -6 L14 -3 L13 13 Q44 39 54 80 L80 122Z','#1b2d3c');c.restore()}c.restore();
+c.save();c.scale(1.5,1.5);c.textAlign='center';c.font='30px Microsoft YaHei,Noto Sans CJK SC,sans-serif';let sub=t>=1&&t<4?'墙上那只鹿，为什么动了？':t>=5&&t<9?'有人在火前，轻轻转了一下木杆。':t>=10?'如果从小只见过影子，你会怎样理解「真实」？':'';if(sub){c.fillStyle='#182a36';let w=c.measureText(sub).width;c.fillRect(625-w/2,641,w+30,48);c.fillStyle='#f8eed6';c.fillText(sub,640,675)}if(t<5){c.textAlign='left';c.font='19px Microsoft YaHei,Noto Sans CJK SC,sans-serif';c.fillStyle='#fff0d3';c.fillText('古希腊 · 柏拉图《理想国》第七卷',45,52)}c.restore()};window.render(0)
+</script>
+
